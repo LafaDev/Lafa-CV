@@ -1,22 +1,28 @@
-.PHONY: examples
+.PHONY: all examples resume.pdf resume-en.pdf fonts clean
 
-CC = xelatex
-EXAMPLES_DIR = lafadev 
-RESUME_DIR = lafadev/resume
-CV_DIR = lafadev/cv
-RESUME_SRCS = $(shell find $(RESUME_DIR) -name '*.tex')
-CV_SRCS = $(shell find $(CV_DIR) -name '*.tex')
+XELATEX ?= xelatex
+KPSEWHICH ?= kpsewhich
+CV_DIR = lafadev
+ROBOTO_FONTS = $(addprefix Roboto-,$(addsuffix .otf,Regular Italic Bold BoldItalic Thin ThinItalic Medium MediumItalic))
+SOURCE_SANS_FONTS = $(addprefix SourceSansPro-,$(addsuffix .otf,Regular RegularIt Bold BoldIt Light LightIt Semibold SemiboldIt))
 
-examples: $(foreach x, coverletter cv resume, $x.pdf)
+all: resume.pdf resume-en.pdf
 
-resume.pdf: $(EXAMPLES_DIR)/resume.tex $(RESUME_SRCS)
-	$(CC) -output-directory=$(EXAMPLES_DIR) $<
+examples: all
 
-cv.pdf: $(EXAMPLES_DIR)/cv.tex $(CV_SRCS)
-	$(CC) -output-directory=$(EXAMPLES_DIR) $<
+resume.pdf resume-en.pdf: %.pdf: fonts
+	cd $(CV_DIR) && TEXINPUTS=..: $(XELATEX) -interaction=nonstopmode -halt-on-error -file-line-error $*.tex
+	cd $(CV_DIR) && TEXINPUTS=..: $(XELATEX) -interaction=nonstopmode -halt-on-error -file-line-error $*.tex
 
-coverletter.pdf: $(EXAMPLES_DIR)/coverletter.tex
-	$(CC) -output-directory=$(EXAMPLES_DIR) $<
+fonts:
+	@command -v $(KPSEWHICH) >/dev/null || { printf '%s\n' 'TeX Live is required. See README.md.' >&2; exit 1; }
+	@mkdir -p $(CV_DIR)/fonts
+	@set -e; for font in $(ROBOTO_FONTS) $(SOURCE_SANS_FONTS) FontAwesome.otf; do \
+		target="$(CV_DIR)/fonts/$$font"; \
+		if [ -f "$$target" ]; then continue; fi; \
+		source=$$($(KPSEWHICH) "$$font") || { printf 'Missing font %s. Install texlive-fontsextra.\n' "$$font" >&2; exit 1; }; \
+		ln -sfn "$$source" "$$target"; \
+	done
 
 clean:
-	rm -rf $(EXAMPLES_DIR)/*.pdf
+	rm -f $(foreach name,resume resume-en,$(addprefix $(CV_DIR)/$(name),.aux .log .out))

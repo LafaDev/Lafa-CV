@@ -32,6 +32,36 @@
 |[![Résumé](https://github.com/LafaDev/Lafa-CV/blob/master/resume-pt.png)](https://github.com/LafaDev/Lafa-CV/blob/master/lafadev/resume.pdf)|[![Résumé](https://github.com/LafaDev/Lafa-CV/blob/master/resume-en.png)](https://github.com/LafaDev/Lafa-CV/blob/master/lafadev/resume-en.pdf)|
 
 
+## Build the CVs on Arch Linux
+
+### Install the dependencies
+
+Run this once in your terminal. Pacman updates the system and installs GNU Make, XeLaTeX, the LaTeX packages used by the template, and the fonts.
+
+```sh
+sudo pacman -Syu --needed make texlive-xetex texlive-latexextra texlive-fontsrecommended texlive-fontsextra
+xelatex --version
+```
+
+### Edit the CVs
+
+| What to edit | Portuguese | English |
+| --- | --- | --- |
+| Name, contact details, header, and section order | [resume.tex](lafadev/resume.tex) | [resume-en.tex](lafadev/resume-en.tex) |
+| Summary, technical skills, certifications, and education | [lafadev/resume/](lafadev/resume/) | [lafadev/en/](lafadev/en/) |
+
+Edit both languages when a change applies to both. To enable a commented-out section, remove the leading `%` from its `\input{...}` line in the main file. Use `\&`, `\%`, and `\_` for literal ampersands, percent signs, and underscores in ordinary text.
+
+### Generate the PDFs
+
+From the repository root, run `make` after saving your changes. It compiles both CVs with XeLaTeX and creates [the Portuguese PDF](lafadev/resume.pdf) and [the English PDF](lafadev/resume-en.pdf). To rebuild just one language, run `make resume.pdf` or `make resume-en.pdf`.
+
+The build links the TeX Live fonts into `lafadev/fonts/` automatically. To include the optional certification seal in the Portuguese CV, place the image at `lafadev/seloCPA.jpg` before building. The QR image is stored at `lafadev/QRcode4.jpg`.
+
+If XeLaTeX reports an error, check `lafadev/resume.log` or `lafadev/resume-en.log` for the first error and its source line. Run `make clean` to remove build logs and auxiliary files while keeping the PDFs.
+
+See the [Arch Linux TeX Live guide](https://wiki.archlinux.org/title/TeX_Live) for package details.
+
 ## Credits
 
 [posquit0](https://github.com/posquit0) and [OJFord](https://github.com/OJFord) are the maintainers of the Awesome CV original [repository](https://github.com/posquit0/Awesome-CV)

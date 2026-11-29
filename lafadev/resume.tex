@@ -55,19 +55,19 @@
 % Available options: circle|rectangle,edge/noedge,left/right
 % \photo[rectangle,edge,right]{./examples/profile}
 \name{Lucas}{Flores}
-\position{Desenvolvedor de Software{\enskip\cdotp\enskip}Web Full Stack}
+\position{Engenharia da Computação{\enskip\cdotp\enskip}Desenvolvimento De Software{\enskip\cdotp\enskip}Análise de Dados}
 \address{Rio de Janeiro, Brasil}
 
 %-------------------------------------------------------------------------------
 \begin{document}
-\newline
-%\newline
 % Print the header with above personal information
 % Give optional argument to change alignment(C: center, L: left, R: right)
 \makecvheader[L]
-\begin{picture}(0,0)
+\IfFileExists{seloCPA.jpg}{%
+  \begin{picture}(0,0)
     \put(440,-30){\includegraphics[width=7em]{seloCPA.jpg}}
-\end{picture}
+  \end{picture}%
+}{}
 %\linebreak
 \begin{wrapfigure}{l}{0.1\textwidth}
   \begin{center}
@@ -75,7 +75,7 @@
   \end{center}
 \end{wrapfigure}
 \\
-\href{tel:21966637783}{\faPhone\acvHeaderIconSep\ (21) 96663-7783}
+\href{tel:21966637783}{\faPhone\acvHeaderIconSep\ (21) 98578-3455}
 \hspace{0.5cm}
 \href{mailto:lafa.dev@protonmail.com}{\faEnvelope\acvHeaderIconSep\ lafa.dev@protonmail.com}
 \hspace{0.5cm}
@@ -100,9 +100,9 @@
 %	CV/RESUME CONTENT
 %	Each section is imported separately, open each file in turn to modify content
 %-------------------------------------------------------------------------------
-\input{resume/summary.tex}
+%\input{resume/summary.tex}
+\input{resume/experience.tex}
 \input{resume/technical.tex}
-%\input{resume/experience.tex}
 %\input{resume/honors.tex}
 %\input{resume/presentation.tex}
 %\input{resume/writing.tex}

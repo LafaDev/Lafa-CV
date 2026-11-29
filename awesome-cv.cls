@@ -76,7 +76,7 @@
 \defaultfontfeatures{Ligatures=TeX}
 % Needed to manage math fonts
 %\RequirePackage{unicode-math}
-\RequirePackage[math-style=TeX,vargreek-shape=unicode]{unicode-math}
+\RequirePackage[math-style=TeX]{unicode-math}
 % Needed to use icons from font-awesome
 %\RequirePackage{fontawesome5}
 \RequirePackage{fontawesome}
@@ -172,6 +172,7 @@
 % Set font for header (default is Roboto)
 \newfontfamily\headerfont[
   Path=\@fontdir,
+  Extension=.otf,
   UprightFont=*-Regular,
   ItalicFont=*-Italic,
   BoldFont=*-Bold,
@@ -180,6 +181,7 @@
 
 \newfontfamily\headerfontlight[
   Path=\@fontdir,
+  Extension=.otf,
   UprightFont=*-Thin,
   ItalicFont=*-ThinItalic,
   BoldFont=*-Medium,
@@ -189,6 +191,7 @@
 % Set font for footer (default is Source Sans Pro)
 \newfontfamily\footerfont[
   Path=\@fontdir,
+  Extension=.otf,
   UprightFont=*-Regular,
   ItalicFont=*-Italic,
   BoldFont=*-Bold
@@ -197,14 +200,16 @@
 % Set font for body (default is Source Sans Pro)
 \newfontfamily\bodyfont[
   Path=\@fontdir,
+  Extension=.otf,
   UprightFont=*-Regular,
-  ItalicFont=*-It,
+  ItalicFont=*-RegularIt,
   BoldFont=*-Bold,
   BoldItalicFont=*-BoldIt
 ]{SourceSansPro}
 
 \newfontfamily\bodyfontlight[
   Path=\@fontdir,
+  Extension=.otf,
   UprightFont=*-Light,
   ItalicFont=*-LightIt,
   BoldFont=*-Semibold,
@@ -214,8 +219,9 @@
 % Set main font
 \setmainfont[
   Path=\@fontdir,
+  Extension=.otf,
   UprightFont=*-Regular,
-  ItalicFont=*-It,
+  ItalicFont=*-RegularIt,
   BoldFont=*-Bold,
   BoldItalicFont=*-BoldIt
 ]{SourceSansPro}
@@ -512,7 +518,7 @@
   }%
   \begin{minipage}[c]{\headerphotowidth}%
     \ifthenelse{\equal{\@photoalign}{left}}{\raggedright\drawphoto}{}
-  \end{minipage}
+  \end{minipage}%
   \begin{minipage}[c]{\headertextwidth}
     \ifthenelse{\equal{#1}{L}}{\raggedright}{\ifthenelse{\equal{#1}{R}}{\raggedleft}{\centering}}
     \headerfirstnamestyle{\@firstname}\headerlastnamestyle{{}\acvHeaderNameDelim\@lastname}%
@@ -645,7 +651,8 @@
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
           \@extrainfo%
         }%
-    } \\[\acvHeaderAfterSocialSkip]%
+      \ifbool{isstart}{}{\\[\acvHeaderAfterSocialSkip]}%
+    }%
     \ifthenelse{\isundefined{\@quote}}%
       {}%
       {\headerquotestyle{\@quote\\}\vspace{\acvHeaderAfterQuoteSkip}}%
@@ -702,7 +709,7 @@
 % Define an entry of cv information
 % Usage: \cventry{<position>}{<title>}{<location>}{<date>}{<description>}
 \newcommand*{\cventry}[5]{%
-  \vspace{-2.0mm}
+  \par\addvspace{2mm}
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
@@ -710,8 +717,8 @@
       {\entrypositionstyle{#1} & \entrydatestyle{#4} \\}
       {\entrytitlestyle{#2} & \entrylocationstyle{#3} \\
       \entrypositionstyle{#1} & \entrydatestyle{#4} \\}
-    \multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}}
-  \end{tabular*}%
+    \multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}} \\
+  \end{tabular*}\par
 }
 
 % Define an environment for cvsubentry
@@ -778,7 +785,7 @@
 
 % Define an environment for cvitems(for cventry)
 \newenvironment{cvitems}{%
-  \vspace{-4.0mm}
+  \vspace{-3mm}
   \begin{justify}
   \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
     \setlength{\parskip}{0pt}
@@ -786,7 +793,7 @@
 }{%
   \end{itemize}
   \end{justify}
-  \vspace{-4.0mm}
+  \vspace{-1.5mm}
 }
 
 
